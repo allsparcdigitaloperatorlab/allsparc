@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" itemscope itemtype="https://schema.org/WebPage">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Score It First — High-Ticket Product Scoring System for Affiliates & Creators</title>
+<meta name="description" content="A structured scoring system that grades high-ticket affiliate offers across product quality, seller reputation, proof, demand, funnel strength, commission, support, and compliance before you promote them.">
+
+<!-- Semantic triples / structured data (RDFa-style + JSON-LD) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Product",
+      "@id": "#scorecard",
+      "name": "High-Ticket Product Scorecard",
+      "category": "Affiliate Marketing Decision Tool",
+      "description": "A structured evaluation system that grades a high-ticket offer across nine factors before promotion.",
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Affiliate marketers, content creators, coaches, consultants, agency owners, JV partners"
+      },
+      "additionalProperty": [
+        {"@type": "PropertyValue", "name": "Product Quality Score", "description": "Measures whether the product solves a painful problem and delivers a clear outcome."},
+        {"@type": "PropertyValue", "name": "Seller Reputation Score", "description": "Measures the credibility and track record of the product owner."},
+        {"@type": "PropertyValue", "name": "Market Demand Score", "description": "Measures whether buyers actively pay for this type of solution."},
+        {"@type": "PropertyValue", "name": "Audience Fit Score", "description": "Measures the match between the promoter's audience and the offer."},
+        {"@type": "PropertyValue", "name": "Funnel Strength Score", "description": "Measures how well the system converts attention into buyers."},
+        {"@type": "PropertyValue", "name": "Proof Score", "description": "Measures the evidence supporting the product's claims."},
+        {"@type": "PropertyValue", "name": "Commission Quality Score", "description": "Measures payout structure, tracking, and chargeback risk."},
+        {"@type": "PropertyValue", "name": "Support & Fulfillment Score", "description": "Measures onboarding, support, and refund handling after purchase."},
+        {"@type": "PropertyValue", "name": "Compliance Score", "description": "Measures income, health, and financial claim risk."}
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to score a high-ticket product before promoting it",
+      "step": [
+        {"@type": "HowToStep", "position": 1, "name": "Score product quality"},
+        {"@type": "HowToStep", "position": 2, "name": "Verify seller reputation"},
+        {"@type": "HowToStep", "position": 3, "name": "Measure market demand"},
+        {"@type": "HowToStep", "position": 4, "name": "Check audience fit"},
+        {"@type": "HowToStep", "position": 5, "name": "Test funnel strength"},
+        {"@type": "HowToStep", "position": 6, "name": "Validate proof"},
+        {"@type": "HowToStep", "position": 7, "name": "Assess commission quality"},
+        {"@type": "HowToStep", "position": 8, "name": "Confirm support and fulfillment"},
+        {"@type": "HowToStep", "position": 9, "name": "Run the compliance filter"}
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,500&family=Space+Mono:wght@400;700&family=Archivo:wght@400;500;600;800&display=swap');
+
+:root{
+  --ink:#13110d;
+  --paper:#f3 ece0;
+  --paper:#f4ede1;
+  --paper-deep:#e9e0cf;
+  --gold:#c8862b;
+  --gold-bright:#e8a13a;
+  --red:#bd3b2c;
+  --amber:#d98c1f;
+  --green:#3f7d4f;
+  --line:#cfc3ad;
+  --shadow:rgba(40,30,12,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Archivo',sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(200,134,43,.10), transparent 38%),
+    radial-gradient(circle at 88% 22%, rgba(189,59,44,.07), transparent 42%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:900;line-height:1.02;letter-spacing:-.02em}
+.mono{font-family:'Space Mono',monospace}
+.eyebrow{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);display:inline-block}
+
+/* ---------- HERO ---------- */
+header{position:relative;padding:30px 0 0}
+.topbar{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.logo{font-family:'Fraunces',serif;font-weight:900;font-size:1.35rem;letter-spacing:-.03em;display:flex;align-items:center;gap:10px}
+.logo .seal{width:30px;height:30px;flex:none}
+.nav-meta{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center;padding:64px 0 70px;position:relative}
+.hero h1{font-size:clamp(3rem,6.4vw,5.6rem)}
+.hero h1 em{font-style:italic;color:var(--red);font-weight:500}
+.hero .sub{font-size:1.12rem;max-width:36ch;margin:26px 0 30px;color:#3a352b}
+.hero .pricetag{font-family:'Space Mono',monospace;font-size:.78rem;letter-spacing:.12em;color:var(--ink);border:1.5px solid var(--ink);display:inline-block;padding:5px 12px;margin-bottom:22px;text-transform:uppercase}
+.cta{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--paper);font-family:'Archivo',sans-serif;font-weight:800;font-size:1.02rem;padding:18px 30px;border:none;cursor:pointer;text-decoration:none;letter-spacing:.01em;transition:transform .18s,box-shadow .18s;box-shadow:6px 6px 0 var(--gold)}
+.cta:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--gold)}
+.cta .arrow{font-size:1.2rem}
+.cta.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--red)}
+.cta.ghost:hover{box-shadow:9px 9px 0 var(--red)}
+
+/* hero gauge */
+.hero-gauge{position:relative;aspect-ratio:1;width:100%;max-width:380px;margin:0 auto}
+.gfloat{position:absolute;font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;background:var(--paper);border:1px solid var(--line);padding:4px 8px;box-shadow:2px 2px 0 var(--shadow)}
+
+/* ---------- SECTION SHELL ---------- */
+section{padding:84px 0;position:relative}
+.sec-num{font-family:'Space Mono',monospace;font-size:.74rem;letter-spacing:.2em;color:var(--gold);display:block;margin-bottom:10px}
+.sec-head{font-size:clamp(2rem,4vw,3.3rem);max-width:18ch;margin-bottom:22px}
+.lead{font-size:1.18rem;max-width:62ch;color:#3a352b}
+
+.band{background:var(--ink);color:var(--paper)}
+.band .eyebrow,.band .sec-num{color:var(--gold-bright)}
+.band .lead{color:#d8cfbe}
+
+/* divider rule */
+.rule{height:2px;background:var(--ink);margin:0;opacity:.85}
+.band .rule{background:var(--gold)}
+
+/* problem grid */
+.miss-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:2px solid var(--ink);margin-top:44px}
+.miss-grid .cell{padding:22px 24px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);display:flex;gap:14px;align-items:flex-start}
+.miss-grid .cell:nth-child(2n){border-right:none}
+.miss-grid .cell .x{font-family:'Space Mono',monospace;color:var(--red);font-weight:700;flex:none}
+.miss-grid .cell span{font-weight:500}
+
+.pull{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:clamp(1.5rem,3.4vw,2.5rem);line-height:1.25;margin:54px auto 0;max-width:24ch;text-align:center;position:relative}
+.pull::before,.pull::after{content:'"';color:var(--gold);font-weight:900;font-style:normal}
+
+/* agitation impact bars */
+.impact{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center;margin-top:46px}
+.bar-row{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.bar-row .lbl{font-family:'Space Mono',monospace;font-size:.74rem;width:150px;flex:none;text-transform:uppercase;letter-spacing:.05em}
+.bar-track{flex:1;height:14px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--red),var(--amber));width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+
+/* framework cards */
+.fw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.fw-card{background:var(--paper);border:2px solid var(--ink);padding:24px;position:relative;box-shadow:5px 5px 0 var(--shadow);transition:transform .18s,box-shadow .18s}
+.fw-card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--gold)}
+.fw-card .ic{width:44px;height:44px;margin-bottom:16px}
+.fw-card h3{font-size:1.28rem;margin-bottom:6px}
+.fw-card .w{font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.fw-card p{font-size:.95rem;color:#403a30;margin-top:10px}
+.fw-card .qz{list-style:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.fw-card .qz li{font-size:.86rem;padding:3px 0 3px 18px;position:relative;color:#4a4338}
+.fw-card .qz li::before{content:'→';position:absolute;left:0;color:var(--gold);font-family:'Space Mono',monospace}
+
+/* radar block */
+.radar-wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:50px;align-items:center;margin-top:40px}
+.radar-wrap .legend li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0;font-size:.92rem}
+.radar-wrap .legend .v{font-family:'Space Mono',monospace;font-weight:700;color:var(--gold)}
+
+/* score interpretation */
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:46px;border:2px solid var(--paper)}
+.tier{padding:30px 22px;border-right:2px solid rgba(244,237,225,.25)}
+.tier:last-child{border-right:none}
+.tier .rng{font-family:'Fraunces',serif;font-weight:900;font-size:2.4rem;line-height:1}
+.tier .tag{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;margin:12px 0 10px;display:inline-block;padding:4px 9px;border:1px solid currentColor}
+.tier p{font-size:.9rem;color:#d8cfbe}
+.t1 .rng,.t1 .tag{color:#7fd49a}
+.t2 .rng,.t2 .tag{color:#e8c454}
+.t3 .rng,.t3 .tag{color:var(--gold-bright)}
+.t4 .rng,.t4 .tag{color:#e87a6b}
+
+/* use case chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.chip{font-family:'Space Mono',monospace;font-size:.78rem;border:1.5px solid var(--ink);padding:9px 15px;background:var(--paper);transition:.15s;text-transform:uppercase;letter-spacing:.04em}
+.chip:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px)}
+
+/* offer checklist */
+.offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;align-items:start}
+.check li{list-style:none;display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:1rem;align-items:flex-start}
+.check li .ck{color:var(--green);font-weight:900;flex:none}
+
+/* final */
+.final{text-align:center}
+.final .stak{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(1.8rem,4vw,3rem);line-height:1.08;margin:30px 0}
+.final .stak span{display:block}
+.final .stak .a{color:var(--gold-bright)}
+
+footer{border-top:2px solid var(--gold);padding:40px 0;font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.6;text-align:center}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;gap:34px}
+  .fw-grid{grid-template-columns:1fr}
+  .radar-wrap,.impact,.offer-grid{grid-template-columns:1fr;gap:30px}
+  .tiers{grid-template-columns:1fr 1fr}
+  .miss-grid{grid-template-columns:1fr}
+  .miss-grid .cell{border-right:none!important}
+  .nav-meta{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="logo">
+        <svg class="seal" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="#13110d" stroke-width="2"/><path d="M11 22l5 5 13-14" stroke="#c8862b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Score&nbsp;It&nbsp;First
+      </div>
+      <div class="nav-meta">Promoter's Due-Diligence Instrument · v1.0</div>
+    </div>
+
+    <div class="hero">
+      <div>
+        <span class="pricetag">$500 · $1,000 · $5,000 commissions — verify before you vouch</span>
+        <h1>Before You Promote Any High-Ticket Product, <em>Score It First.</em></h1>
+        <p class="sub">A high payout doesn't mean a high-quality offer. It only means the seller will pay a lot. Grade the <strong>product</strong>, the <strong>seller</strong>, the <strong>proof</strong>, the <strong>demand</strong>, and the <strong>payout</strong> before you attach your name to it.</p>
+        <a href="#offer" class="cta">Score Your Product Before You Promote It <span class="arrow">↘</span></a>
+      </div>
+      <div class="hero-gauge">
+        <svg viewBox="0 0 320 320" id="heroGauge"></svg>
+        <span class="gfloat" style="top:6%;left:0">Refund risk</span>
+        <span class="gfloat" style="top:40%;right:-4%">Proof depth</span>
+        <span class="gfloat" style="bottom:8%;left:8%">Brand safety</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="rule"></div>
+
+<!-- ============ PROBLEM ============ -->
+<section>
+  <div class="wrap reveal">
+    <span class="sec-num">01 / THE PROBLEM</span>
+    <span class="eyebrow">Backwards by default</span>
+    <h2 class="sec-head">Most People Promote High-Ticket Offers Backwards</h2>
+    <p class="lead">Promotion usually starts from the wrong end: people look at the commission first, then try to justify the product later. A large payout is the seller's willingness to pay — not evidence the offer can serve the buyer, convert the traffic, or protect your credibility.</p>
+
+    <div class="miss-grid">
+      <div class="cell"><span class="x mono">[!]</span><span>The product quality</span></div>
+      <div class="cell"><span class="x mono">[!]</span><span>The seller's reputation</span></div>
+      <div class="cell"><span class="x mono">[!]</span><span>The refund risk</span></div>
+      <div class="cell"><span class="x mono">[!]</span><span>The proof behind the claims</span></div>
+      <div class="cell"><span class="x mono">[!]</span><span>The audience fit</span></div>
+      <div class="cell"><span class="x mono">[!]</span><span>The funnel conversion path</span></div>
+      <div class="cell"><span class="x mono">[!]</span><span>The backend support system</span></div>
+      <div class="cell"><span class="x mono">[!]</span><span>The compliance & brand risk</span></div>
+    </div>
+
+    <p class="pull">Your audience doesn't blame the product owner first. They blame the person who recommended it — that person is you.</p>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ============ AGITATION ============ -->
+<section class="band">
+  <div class="wrap reveal">
+    <span class="sec-num">02 / THE STAKES</span>
+    <span class="eyebrow">Cost beyond money</span>
+    <h2 class="sec-head">A Bad High-Ticket Offer Can Cost More Than Money</h2>
+    <p class="lead">Buyers invest more money, more trust, and more expectation in expensive offers — so when one fails, the damage spreads across everything you've built.</p>
+
+    <div class="impact">
+      <div>
+        <div class="bar-row"><span class="lbl">Trust</span><div class="bar-track"><div class="bar-fill" data-w="92"></div></div></div>
+        <div class="bar-row"><span class="lbl">Authority</span><div class="bar-track"><div class="bar-fill" data-w="85"></div></div></div>
+        <div class="bar-row"><span class="lbl">Buyer confidence</span><div class="bar-track"><div class="bar-fill" data-w="80"></div></div></div>
+        <div class="bar-row"><span class="lbl">Repeat sales</span><div class="bar-track"><div class="bar-fill" data-w="74"></div></div></div>
+        <div class="bar-row"><span class="lbl">Affiliate status</span><div class="bar-track"><div class="bar-fill" data-w="68"></div></div></div>
+        <div class="bar-row"><span class="lbl">Paid-traffic ROI</span><div class="bar-track"><div class="bar-fill" data-w="63"></div></div></div>
+        <div class="bar-row"><span class="lbl">Long-term revenue</span><div class="bar-track"><div class="bar-fill" data-w="88"></div></div></div>
+      </div>
+      <div>
+        <p style="font-family:'Fraunces',serif;font-style:italic;font-size:1.7rem;line-height:1.3;color:#f4ede1">One bad promotion can make your audience ignore the next ten good ones.</p>
+        <p style="margin-top:20px;color:#d8cfbe">Your list stops clicking. Your content loses authority. Your brand gets tied to a poor recommendation — and every future promotion gets weaker. That's why every high-ticket product needs a score before it gets your endorsement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOLUTION ============ -->
+<section>
+  <div class="wrap reveal">
+    <span class="sec-num">03 / THE SOLUTION</span>
+    <span class="eyebrow">From guessing to grading</span>
+    <h2 class="sec-head">The Scorecard Gives You a Clear Promotion Decision</h2>
+    <p class="lead">A product scorecard is a structured evaluation system that grades a high-ticket offer before you promote it. Instead of asking <em>"How much can I make?"</em> you measure the offer against clear decision points — turning promotion from emotional guessing into disciplined selection.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px">
+      <div style="border-left:3px solid var(--gold);padding:6px 0 6px 16px"><p class="mono" style="font-size:.7rem;color:var(--gold);letter-spacing:.1em">ASK</p><p style="font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;margin-top:6px">Is it strong enough to recommend?</p></div>
+      <div style="border-left:3px solid var(--gold);padding:6px 0 6px 16px"><p class="mono" style="font-size:.7rem;color:var(--gold);letter-spacing:.1em">ASK</p><p style="font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;margin-top:6px">Will it protect my reputation?</p></div>
+      <div style="border-left:3px solid var(--gold);padding:6px 0 6px 16px"><p class="mono" style="font-size:.7rem;color:var(--gold);letter-spacing:.1em">ASK</p><p style="font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;margin-top:6px">Does the funnel convert honestly?</p></div>
+      <div style="border-left:3px solid var(--gold);padding:6px 0 6px 16px"><p class="mono" style="font-size:.7rem;color:var(--gold);letter-spacing:.1em">ASK</p><p style="font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;margin-top:6px">Does the commission match the risk?</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ============ FRAMEWORK ============ -->
+<section>
+  <div class="wrap reveal">
+    <span class="sec-num">04 / THE FRAMEWORK</span>
+    <span class="eyebrow">Nine scoring factors</span>
+    <h2 class="sec-head">Score the Offer Across the Factors That Actually Matter</h2>
+    <p class="lead">Each category reveals a different kind of risk or opportunity. A strong product earns trust after the sale; a weak one creates refunds, complaints, and brand damage.</p>
+
+    <div class="fw-grid" id="fwGrid"></div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ============ RADAR ============ -->
+<section class="band">
+  <div class="wrap reveal">
+    <span class="sec-num">04b / THE PROFILE</span>
+    <span class="eyebrow">A scored offer, visualized</span>
+    <h2 class="sec-head">One Offer, Nine Dimensions</h2>
+    <div class="radar-wrap">
+      <svg viewBox="0 0 420 420" id="radar"></svg>
+      <ul class="legend" style="list-style:none">
+        <li><span>Product Quality</span><span class="v">88</span></li>
+        <li><span>Seller Reputation</span><span class="v">81</span></li>
+        <li><span>Market Demand</span><span class="v">90</span></li>
+        <li><span>Audience Fit</span><span class="v">76</span></li>
+        <li><span>Funnel Strength</span><span class="v">72</span></li>
+        <li><span>Proof</span><span class="v">68</span></li>
+        <li><span>Commission Quality</span><span class="v">84</span></li>
+        <li><span>Support & Fulfillment</span><span class="v">79</span></li>
+        <li><span>Compliance</span><span class="v">62</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTERPRETATION ============ -->
+<section class="band" style="padding-top:0">
+  <div class="wrap reveal">
+    <span class="sec-num">05 / THE VERDICT</span>
+    <span class="eyebrow">What the number means</span>
+    <h2 class="sec-head">Your Final Score Tells You What to Do Next</h2>
+
+    <div class="tiers">
+      <div class="tier t1"><div class="rng">90–100</div><span class="tag">Strong Candidate</span><p>Strong quality, credible proof, reliable seller, clear demand, solid funnel. Promote with confidence after final review.</p></div>
+      <div class="tier t2"><div class="rng">75–89</div><span class="tag">With Conditions</span><p>Real potential, closer review needed — better proof, tighter targeting, stronger disclaimers, or seller confirmation.</p></div>
+      <div class="tier t3"><div class="rng">60–74</div><span class="tag">High Risk</span><p>Visible weaknesses. Promote only after the seller fixes the issues, improves the funnel, or supplies stronger evidence.</p></div>
+      <div class="tier t4"><div class="rng">&lt;60</div><span class="tag">Do Not Promote</span><p>Too much risk. The commission does not justify the possible damage to your audience, list, or brand.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST ============ -->
+<section>
+  <div class="wrap reveal">
+    <span class="sec-num">06 / THE ASSET</span>
+    <span class="eyebrow">Harder to build than traffic</span>
+    <h2 class="sec-head">Your Recommendation Is an Asset</h2>
+    <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;margin-top:30px">
+      <p class="lead">Traffic can be bought. A list can be grown. A funnel can be rebuilt. <strong>Trust takes longer.</strong> Every product you promote either protects that trust or spends it. The goal isn't to promote more high-ticket products — it's to promote the <em>right</em> ones.</p>
+      <svg viewBox="0 0 360 220" id="trustChart"></svg>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ============ USE CASES ============ -->
+<section>
+  <div class="wrap reveal">
+    <span class="sec-num">07 / WHO IT'S FOR</span>
+    <span class="eyebrow">If your word moves a buyer</span>
+    <h2 class="sec-head">Who Should Use This Scoring System?</h2>
+    <p class="lead">Built for anyone who promotes, reviews, sells, or recommends high-ticket offers. If your recommendation can influence a buyer's decision, the offer needs to be scored first.</p>
+    <div class="chips" id="chips"></div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ============ OFFER ============ -->
+<section id="offer" class="band">
+  <div class="wrap reveal">
+    <span class="sec-num">08 / THE OFFER</span>
+    <span class="eyebrow">Inspect from both sides</span>
+    <h2 class="sec-head">Score the Product Before You Send the Traffic</h2>
+    <p class="lead">Before you write the email, record the video, run the ad, host the webinar, or publish the review — score the offer from the buyer's point of view and the promoter's point of view.</p>
+
+    <div class="offer-grid">
+      <ul class="check">
+        <li><span class="ck">✓</span> Whether the offer is worth promoting</li>
+        <li><span class="ck">✓</span> Where the risk exists</li>
+        <li><span class="ck">✓</span> What proof is missing</li>
+        <li><span class="ck">✓</span> Whether the funnel is strong enough</li>
+      </ul>
+      <ul class="check">
+        <li><span class="ck">✓</span> Whether the seller deserves your traffic</li>
+        <li><span class="ck">✓</span> Whether the commission matches the risk</li>
+        <li><span class="ck">✓</span> Whether the product protects your reputation</li>
+        <li><span class="ck">✓</span> Whether the buyer receives real value</li>
+      </ul>
+    </div>
+    <div style="margin-top:42px"><a href="#top" class="cta ghost" style="color:var(--paper);border-color:var(--gold)">Start Scoring High-Ticket Offers <span class="arrow">↘</span></a></div>
+  </div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section class="final">
+  <div class="wrap reveal">
+    <span class="sec-num">09 / DECIDE</span>
+    <h2 class="sec-head" style="margin:0 auto">Don't Let a High Commission Blind You</h2>
+    <p class="lead" style="margin:20px auto 0">High-ticket commissions can create fast revenue — but only when the product deserves the promotion.</p>
+    <div class="stak">
+      <span class="a">Score first.</span>
+      <span>Promote second.</span>
+      <span>Protect your audience, your brand, your income.</span>
+    </div>
+    <a href="#top" class="cta">Score This Product Now <span class="arrow">↘</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Score It First — High-Ticket Product Scoring System · A due-diligence instrument for affiliates, creators & agencies · Score → Decide → Promote</div>
+</footer>
+
+<script>
+/* ---------- HERO GAUGE ---------- */
+(function(){
+  const svg=document.getElementById('heroGauge');
+  const cx=160,cy=160,r=120, score=82;
+  const ns='http://www.w3.org/2000/svg';
+  // ticks
+  let html='';
+  for(let i=0;i<=100;i+=5){
+    const a=(-220+ (i/100)*260)*Math.PI/180;
+    const x1=cx+Math.cos(a)*(r), y1=cy+Math.sin(a)*(r);
+    const x2=cx+Math.cos(a)*(r-(i%25===0?16:8)), y2=cy+Math.sin(a)*(r-(i%25===0?16:8));
+    html+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#13110d" stroke-width="${i%25===0?2:1}" opacity="${i%25===0?.9:.4}"/>`;
+  }
+  // arc track + fill
+  function arc(R,frac){
+    const a0=-220*Math.PI/180, a1=(-220+frac*260)*Math.PI/180;
+    const large=frac>0.5?1:0;
+    return `M ${cx+Math.cos(a0)*R} ${cy+Math.sin(a0)*R} A ${R} ${R} 0 ${large} 1 ${cx+Math.cos(a1)*R} ${cy+Math.sin(a1)*R}`;
+  }
+  html+=`<path d="${arc(r-26,1)}" stroke="#cfc3ad" stroke-width="14" fill="none" stroke-linecap="round"/>`;
+  html+=`<path id="gFill" d="${arc(r-26,score/100)}" stroke="url(#gg)" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="600" stroke-dashoffset="600"/>`;
+  html+=`<defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#bd3b2c"/><stop offset=".55" stop-color="#d98c1f"/><stop offset="1" stop-color="#3f7d4f"/></linearGradient></defs>`;
+  // needle
+  const na=(-220+(score/100)*260)*Math.PI/180;
+  html+=`<line id="needle" x1="${cx}" y1="${cy}" x2="${cx+Math.cos(na)*(r-34)}" y2="${cy+Math.sin(na)*(r-34)}" stroke="#13110d" stroke-width="3" stroke-linecap="round" transform="rotate(-130 ${cx} ${cy})"/>`;
+  html+=`<circle cx="${cx}" cy="${cy}" r="8" fill="#13110d"/>`;
+  html+=`<text x="${cx}" y="${cy+58}" text-anchor="middle" font-family="Fraunces,serif" font-weight="900" font-size="56" fill="#13110d">${score}</text>`;
+  html+=`<text x="${cx}" y="${cy+82}" text-anchor="middle" font-family="Space Mono,monospace" font-size="11" letter-spacing="3" fill="#c8862b">PROMOTE WITH CARE</text>`;
+  svg.innerHTML=html;
+  // animate
+  setTimeout(()=>{
+    document.getElementById('gFill').style.transition='stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)';
+    document.getElementById('gFill').style.strokeDashoffset='0';
+    const n=document.getElementById('needle');
+    n.style.transition='transform 1.6s cubic-bezier(.34,1.4,.4,1)';
+    n.setAttribute('transform',`rotate(0 ${cx} ${cy})`);
+  },300);
+})();
+
+/* ---------- FRAMEWORK CARDS ---------- */
+const icons={
+  quality:'<path d="M22 4 27 16 40 17 30 26 33 39 22 32 11 39 14 26 4 17 17 16Z" fill="none" stroke="#c8862b" stroke-width="2.5" stroke-linejoin="round"/>',
+  seller:'<circle cx="22" cy="15" r="8" fill="none" stroke="#c8862b" stroke-width="2.5"/><path d="M8 39c0-8 6-13 14-13s14 5 14 13" fill="none" stroke="#13110d" stroke-width="2.5"/>',
+  demand:'<path d="M6 34 16 22 24 28 38 10" fill="none" stroke="#c8862b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 10h8v8" fill="none" stroke="#13110d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>',
+  fit:'<circle cx="16" cy="22" r="10" fill="none" stroke="#c8862b" stroke-width="2.5"/><circle cx="28" cy="22" r="10" fill="none" stroke="#13110d" stroke-width="2.5"/>',
+  funnel:'<path d="M6 8h32l-12 16v12l-8 4V24Z" fill="none" stroke="#c8862b" stroke-width="2.5" stroke-linejoin="round"/>',
+  proof:'<path d="M10 6h18l8 8v24H10Z" fill="none" stroke="#13110d" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 22l4 4 8-9" fill="none" stroke="#c8862b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>',
+  commission:'<circle cx="22" cy="22" r="16" fill="none" stroke="#c8862b" stroke-width="2.5"/><path d="M22 13v18M27 17c0-3-3-4-5-4s-5 1-5 4 5 3 5 5-3 4-5 4-5-1-5-4" fill="none" stroke="#13110d" stroke-width="2.2" stroke-linecap="round"/>',
+  support:'<path d="M22 8c-9 0-14 6-14 13 0 4 2 7 5 9l-2 6 8-4c1 .2 2 .3 3 .3 9 0 14-6 14-13S31 8 22 8Z" fill="none" stroke="#c8862b" stroke-width="2.5" stroke-linejoin="round"/>',
+  compliance:'<path d="M22 5 36 11v10c0 9-6 15-14 18-8-3-14-9-14-18V11Z" fill="none" stroke="#13110d" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 21l4 4 8-9" fill="none" stroke="#c8862b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+const framework=[
+  {k:'quality',w:'01 · Foundation',t:'Product Quality',d:'The foundation of the promotion. A strong product earns trust after the sale.',q:['Does it solve a painful problem?','Does the offer match the promise?','Does the buyer know the next step?']},
+  {k:'seller',w:'02 · Trust',t:'Seller Reputation',d:'The trust behind the transaction. A good product with a poor seller still creates risk.',q:['Credible track record?','Any public complaints?','Consistent over time?']},
+  {k:'demand',w:'03 · Pull',t:'Market Demand',d:'Proof buyers actually want the solution. Curiosity alone doesn\'t close expensive sales.',q:['Is the problem urgent?','Already paying for this?','Is the niche growing?']},
+  {k:'fit',w:'04 · Match',t:'Audience Fit',d:'The match between your people and the offer. The best product can fail with the wrong audience.',q:['Do they want this result?','Can they afford it?','Does it fit your brand?']},
+  {k:'funnel',w:'05 · Conversion',t:'Funnel Strength',d:'The system that turns attention into buyers. A weak funnel wastes strong traffic.',q:['Does the page handle objections?','Does checkout feel safe?','Professional follow-up?']},
+  {k:'proof',w:'06 · Evidence',t:'Proof',d:'The evidence behind the promise. High-ticket buyers need proof before they commit.',q:['Are testimonials specific?','Are results verifiable?','Are claims realistic?']},
+  {k:'commission',w:'07 · Payout',t:'Commission Quality',d:'More than the payout amount. A large commission with poor tracking is not a strong deal.',q:['One-time or recurring?','Cookie window length?','Chargeback risk?']},
+  {k:'support',w:'08 · After-Sale',t:'Support & Fulfillment',d:'What happens after the buyer pays. Support protects the buyer and the promoter.',q:['Is there onboarding?','Live support available?','Refund policy clear?']},
+  {k:'compliance',w:'09 · Risk Filter',t:'Compliance',d:'The risk filter. Problems here can shut down ads, accounts, and payment processors.',q:['Income claims handled?','Disclaimers clear?','Follows platform rules?']}
+];
+document.getElementById('fwGrid').innerHTML=framework.map(f=>`
+  <div class="fw-card">
+    <svg class="ic" viewBox="0 0 44 44">${icons[f.k]}</svg>
+    <span class="w">${f.w}</span>
+    <h3>${f.t}</h3>
+    <p>${f.d}</p>
+    <ul class="qz">${f.q.map(x=>`<li>${x}</li>`).join('')}</ul>
+  </div>`).join('');
+
+/* ---------- RADAR ---------- */
+(function(){
+  const svg=document.getElementById('radar');
+  const cx=210,cy=210,R=150;
+  const labels=['Product','Seller','Demand','Audience','Funnel','Proof','Commission','Support','Compliance'];
+  const vals=[88,81,90,76,72,68,84,79,62];
+  const N=labels.length;
+  let h='';
+  // rings
+  [.25,.5,.75,1].forEach(f=>{
+    let pts='';
+    for(let i=0;i<N;i++){const a=(-90+i*360/N)*Math.PI/180;pts+=`${cx+Math.cos(a)*R*f},${cy+Math.sin(a)*R*f} `;}
+    h+=`<polygon points="${pts}" fill="none" stroke="#f4ede1" stroke-width="1" opacity="${f===1?.5:.18}"/>`;
+  });
+  // spokes + labels
+  for(let i=0;i<N;i++){
+    const a=(-90+i*360/N)*Math.PI/180;
+    h+=`<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(a)*R}" y2="${cy+Math.sin(a)*R}" stroke="#f4ede1" stroke-width="1" opacity=".18"/>`;
+    const lx=cx+Math.cos(a)*(R+22), ly=cy+Math.sin(a)*(R+22);
+    h+=`<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-family="Space Mono,monospace" font-size="9.5" fill="#d8cfbe">${labels[i]}</text>`;
+  }
+  // data polygon
+  let pts='';
+  for(let i=0;i<N;i++){const a=(-90+i*360/N)*Math.PI/180;const f=vals[i]/100;pts+=`${cx+Math.cos(a)*R*f},${cy+Math.sin(a)*R*f} `;}
+  h+=`<polygon class="rpoly" points="${pts}" fill="rgba(232,161,58,.25)" stroke="#e8a13a" stroke-width="2.5" style="opacity:0;transform-origin:${cx}px ${cy}px;transform:scale(.3);transition:opacity .9s,transform 1s cubic-bezier(.34,1.3,.4,1)"/>`;
+  for(let i=0;i<N;i++){const a=(-90+i*360/N)*Math.PI/180;const f=vals[i]/100;h+=`<circle cx="${cx+Math.cos(a)*R*f}" cy="${cy+Math.sin(a)*R*f}" r="3.5" fill="#e8a13a"/>`;}
+  svg.innerHTML=h;
+  new IntersectionObserver((e,o)=>{e.forEach(en=>{if(en.isIntersecting){const p=svg.querySelector('.rpoly');p.style.opacity=1;p.style.transform='scale(1)';o.disconnect();}})}).observe(svg);
+})();
+
+/* ---------- TRUST CHART (trust vs traffic over time) ---------- */
+(function(){
+  const svg=document.getElementById('trustChart');
+  let h='<line x1="30" y1="190" x2="350" y2="190" stroke="#cfc3ad" stroke-width="1.5"/><line x1="30" y1="20" x2="30" y2="190" stroke="#cfc3ad" stroke-width="1.5"/>';
+  // traffic: fast rise, volatile
+  const traffic="M30 175 C 90 60, 130 150, 180 90 S 280 40, 350 70";
+  // trust: slow steady compounding
+  const trust="M30 185 C 120 178, 200 150, 270 95 S 330 35, 350 28";
+  h+=`<path d="${traffic}" fill="none" stroke="#bd3b2c" stroke-width="2.5" stroke-dasharray="4 4" opacity=".8"/>`;
+  h+=`<path id="trustLine" d="${trust}" fill="none" stroke="#c8862b" stroke-width="3.5" stroke-linecap="round"/>`;
+  h+=`<text x="355" y="72" font-family="Space Mono,monospace" font-size="9" fill="#bd3b2c">Traffic</text>`;
+  h+=`<text x="355" y="30" font-family="Space Mono,monospace" font-size="9" fill="#c8862b" font-weight="700">Trust</text>`;
+  h+=`<text x="190" y="210" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#7a7060">TIME →</text>`;
+  svg.innerHTML=h;
+  const line=svg.querySelector('#trustLine');
+  const len=line.getTotalLength();line.style.strokeDasharray=len;line.style.strokeDashoffset=len;
+  new IntersectionObserver((e,o)=>{e.forEach(en=>{if(en.isIntersecting){line.style.transition='stroke-dashoffset 1.8s ease';line.style.strokeDashoffset=0;o.disconnect();}})}).observe(svg);
+})();
+
+/* ---------- CHIPS ---------- */
+const uses=['Affiliate Marketers','Content Creators','Coaches','Consultants','Course Promoters','Newsletter Owners','YouTubers','Webinar Hosts','Agency Owners','Paid Ad Buyers','Influencers','Community Owners','JV Partners','SaaS Affiliates','Digital Product Promoters'];
+document.getElementById('chips').innerHTML=uses.map(u=>`<span class="chip">${u}</span>`).join('');
+
+/* ---------- IMPACT BARS + REVEALS ---------- */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      en.target.classList.add('in');
+      en.target.querySelectorAll?.('.bar-fill').forEach(b=>b.style.width=b.dataset.w+'%');
+      io.unobserve(en.target);
+    }
+  });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
